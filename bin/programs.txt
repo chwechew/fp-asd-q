@@ -1,0 +1,7 @@
+4
+Netherlands Fontys_ICT 3+1 300 60 984 85
+Malaysia UTP 2+2 300 60 700 90
+Australia UQ 3+1 325 65 1189 80
+Australia UQ 2+2 325 65 1651 80
+
+ 
