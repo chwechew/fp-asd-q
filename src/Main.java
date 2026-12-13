@@ -217,12 +217,14 @@ public class Main {
             int costMillion = sc.nextInt();
             int curr = sc.nextInt();
 
-            DoubleDegree d = new DoubleDegree(i + 1, university, country, scheme, minGPA / 100.0, minEnglish / 10.0, costMillion * 1000000);
-            d.curr = curr;
+            DoubleDegree d = new DoubleDegree(i + 1, university, country, scheme, minGPA / 100.0, minEnglish / 10.0, costMillion * 1000000, curr);
             allPrograms[i] = d;
             insert(root, d);
         }
         sc.close();
+
+        Graph graph = new Graph();
+        graph.load(allPrograms);
 
         Scanner in = new Scanner(System.in);
         int menu = -1;
@@ -232,6 +234,7 @@ public class Main {
             System.out.println("1. Browse programs (tree)");
             System.out.println("2. Search by country / university");
             System.out.println("3. Recommendation and pathway planner");
+            System.out.println("4. Study pathway graph");
             System.out.println("0. Exit");
             System.out.print("Choose: ");
             menu = in.nextInt();
@@ -244,6 +247,8 @@ public class Main {
                 linearSearch(keyword);
             } else if (menu == 3) {
                 recommend(root, in);
+            } else if (menu == 4) {
+                graph.show(in);
             }
         }
         in.close();

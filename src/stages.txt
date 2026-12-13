@@ -1,0 +1,29 @@
+Study_pathway
+11
+Current_semester_at_ITS
+Study_at_ITS
+Self_study_English
+Intensive_English_course
+Already_qualified
+Application
+UTP_2+2
+Fontys_ICT_3+1
+UQ_3+1
+UQ_2+2
+Double_degree_graduation
+15
+0 1 0 0
+1 2 2 3
+1 3 15 3
+1 4 0 0
+2 5 0 1
+3 5 0 1
+4 5 0 1
+5 6 700 48
+5 7 984 48
+5 8 1189 48
+5 9 1651 48
+6 10 0 0
+7 10 0 0
+8 10 0 0
+9 10 0 0
