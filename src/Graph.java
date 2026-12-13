@@ -18,10 +18,7 @@ public class Graph {
     int[] cur = new int[20];
 
     public void load(DoubleDegree[] programs) {
-        if (Main.class.getResourceAsStream("stages.txt") == null) {
-            System.out.println("Error: stages.txt not found.");
-            System.exit(0);
-        }
+
         Scanner sc = new Scanner(Main.class.getResourceAsStream("stages.txt"));
         name = sc.next();
         V = sc.nextInt();
@@ -29,6 +26,7 @@ public class Graph {
         for (int i = 0; i < V; i++) {
             vertex[i] = sc.next();
         }
+
         E = sc.nextInt();
         from = new int[E];
         to = new int[E];
@@ -39,10 +37,6 @@ public class Graph {
             to[i] = sc.nextInt();
             cost[i] = sc.nextInt();
             months[i] = sc.nextInt();
-            if (from[i] < 0 || from[i] >= V || to[i] < 0 || to[i] >= V) {
-                System.out.println("Error: edge " + i + " has a vertex index outside 0.." + (V - 1));
-                System.exit(0);
-            }
         }
         sc.close();
 
@@ -142,7 +136,7 @@ public class Graph {
                 + (p.months / 12) + " yrs " + (p.months % 12) + " months");
             System.out.print("   ");
             for (int j = 0; j < p.len; j++) {
-                System.out.print(vertex[p.nodes[j]].replace('_', ' '));
+                System.out.print(vertex[p.nodes[j]]);
                 if (j < p.len - 1) {
                     System.out.print(" -> ");
                 }
