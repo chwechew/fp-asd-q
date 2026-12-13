@@ -17,7 +17,6 @@ public class Graph {
     int pathCount = 0;
     int[] cur = new int[20];
 
-    // Read stages.txt and validate it against the programs
     public void load(DoubleDegree[] programs) {
         if (Main.class.getResourceAsStream("stages.txt") == null) {
             System.out.println("Error: stages.txt not found.");
@@ -47,7 +46,6 @@ public class Graph {
         }
         sc.close();
 
-        // every program must have a scheme vertex (name_scheme) with the same cost
         for (int i = 0; i < programs.length; i++) {
             DoubleDegree d = programs[i];
             String want = d.university + "_" + d.scheme;
@@ -68,7 +66,6 @@ public class Graph {
         }
     }
 
-    // DFS with backtracking: collects every path from vertex 0 to the last vertex
     public void dfs(int u, int depth, int c, int m) {
         cur[depth] = u;
         if (u == V - 1) {
@@ -90,7 +87,6 @@ public class Graph {
         }
     }
 
-    // Merge sort (merge step inside), ascending by cost or by duration
     public void mergeSort(Path[] a, int left, int right, boolean byCost) {
         if (left >= right) {
             return;
@@ -125,7 +121,6 @@ public class Graph {
         }
     }
 
-    // Menu action: find all pathways, sort them, print them
     public void show(Scanner in) {
         System.out.print("Sort pathways by (1) cheapest cost or (2) fastest duration: ");
         boolean byCost = in.nextInt() == 1;
